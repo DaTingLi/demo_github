@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宠物相册</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🐾 宠物相册</h1>
+        <p>记录可爱的瞬间</p>
+    </header>
+    
+    <main>
+        <div class="gallery">
+            {% for image in images %}
+            <div class="card">
+                <img src="{{ image.url }}" alt="{{ image.title }}">
+                <div class="card-content">
+                    <h3>{{ image.title }}</h3>
+                    <p>{{ image.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 宠物相册 - 用爱记录每一刻</p>
+    </footer>
+</body>
+</html>
